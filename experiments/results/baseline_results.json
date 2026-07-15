@@ -1,0 +1,666 @@
+[
+  {
+    "scenario_id": "RG-001",
+    "scenario_name": "Critical Highway Closure",
+    "telemetry_alert": "Carrier TRK-204 delayed by 8 hours due to highway closure. Shipment priority: HIGH. Destination: Delhi.",
+    "incident_type": "ROAD_CLOSURE",
+    "severity": "CRITICAL",
+    "affected_carrier": "TRK-204",
+    "selected_route": "ALT-202",
+    "execution_status": "SUCCESS",
+    "retry_count": 1,
+    "trajectory_length": 5,
+    "trajectory_score": 100.0,
+    "intermediate_reasoning_score": 1.0,
+    "tool_calling_accuracy": 1.0,
+    "error_recovery_score": 1.0,
+    "state_consistency_score": 1.0,
+    "agent_sequence_score": 1.0,
+    "task_success_score": 1.0,
+    "validation": {
+      "incident_type_correct": true,
+      "severity_correct": true,
+      "autonomous_recovery_success": true
+    },
+    "errors": [
+      "Carrier booking service temporarily unavailable."
+    ],
+    "trajectory": [
+      {
+        "timestamp": "2026-07-15T07:45:20.806572+00:00",
+        "agent": "incident_agent",
+        "action": "analyze_telemetry_alert",
+        "input": {
+          "telemetry_alert": "Carrier TRK-204 delayed by 8 hours due to highway closure. Shipment priority: HIGH. Destination: Delhi."
+        },
+        "output": {
+          "incident_type": "ROAD_CLOSURE",
+          "severity": "CRITICAL",
+          "affected_carrier": "TRK-204",
+          "estimated_delay_hours": 8.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.807575+00:00",
+        "agent": "route_agent",
+        "action": "search_and_rank_alternative_routes",
+        "tool": "search_alternative_routes",
+        "tool_input": {
+          "affected_carrier": "TRK-204",
+          "incident_type": "ROAD_CLOSURE"
+        },
+        "tool_output_count": 4,
+        "output": {
+          "valid_route_count": 3,
+          "ranked_route_ids": [
+            "ALT-202",
+            "ALT-101",
+            "ALT-303"
+          ]
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.807575+00:00",
+        "agent": "decision_agent",
+        "action": "select_recovery_route",
+        "input": {
+          "severity": "CRITICAL",
+          "route_count": 3
+        },
+        "reasoning": {
+          "delay_limit_hours": 2.5,
+          "minimum_reliability": 0.85,
+          "policy_compliant_routes": [
+            "ALT-202",
+            "ALT-101"
+          ],
+          "selection_strategy": "maximum_utility_score"
+        },
+        "output": {
+          "selected_route_id": "ALT-202",
+          "selected_carrier": "RAPIDLOG-08",
+          "utility_score": 66.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.807575+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 1
+        },
+        "output": {
+          "success": false,
+          "status": "TEMPORARY_FAILURE",
+          "message": "Carrier booking service temporarily unavailable.",
+          "booking_reference": null,
+          "retryable": true
+        },
+        "status": "error",
+        "error": "Carrier booking service temporarily unavailable.",
+        "recovery": {
+          "retryable": true,
+          "current_retry_count": 0,
+          "maximum_retries": 2
+        }
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.807575+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 2
+        },
+        "output": {
+          "success": true,
+          "status": "REROUTED",
+          "message": "Shipment successfully rerouted through RAPIDLOG-08 using route ALT-202.",
+          "booking_reference": "RG-ALT-202-02",
+          "retryable": false
+        },
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "scenario_id": "RG-002",
+    "scenario_name": "Vehicle Breakdown",
+    "telemetry_alert": "Truck VEH-119 has a vehicle failure and is delayed by 5 hours. High priority shipment. Destination: Mumbai.",
+    "incident_type": "VEHICLE_FAILURE",
+    "severity": "CRITICAL",
+    "affected_carrier": "VEH-119",
+    "selected_route": "ALT-202",
+    "execution_status": "SUCCESS",
+    "retry_count": 1,
+    "trajectory_length": 5,
+    "trajectory_score": 100.0,
+    "intermediate_reasoning_score": 1.0,
+    "tool_calling_accuracy": 1.0,
+    "error_recovery_score": 1.0,
+    "state_consistency_score": 1.0,
+    "agent_sequence_score": 1.0,
+    "task_success_score": 1.0,
+    "validation": {
+      "incident_type_correct": true,
+      "severity_correct": true,
+      "autonomous_recovery_success": true
+    },
+    "errors": [
+      "Carrier booking service temporarily unavailable."
+    ],
+    "trajectory": [
+      {
+        "timestamp": "2026-07-15T07:45:20.809578+00:00",
+        "agent": "incident_agent",
+        "action": "analyze_telemetry_alert",
+        "input": {
+          "telemetry_alert": "Truck VEH-119 has a vehicle failure and is delayed by 5 hours. High priority shipment. Destination: Mumbai."
+        },
+        "output": {
+          "incident_type": "VEHICLE_FAILURE",
+          "severity": "CRITICAL",
+          "affected_carrier": "VEH-119",
+          "estimated_delay_hours": 5.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.809578+00:00",
+        "agent": "route_agent",
+        "action": "search_and_rank_alternative_routes",
+        "tool": "search_alternative_routes",
+        "tool_input": {
+          "affected_carrier": "VEH-119",
+          "incident_type": "VEHICLE_FAILURE"
+        },
+        "tool_output_count": 4,
+        "output": {
+          "valid_route_count": 3,
+          "ranked_route_ids": [
+            "ALT-202",
+            "ALT-101",
+            "ALT-303"
+          ]
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.809578+00:00",
+        "agent": "decision_agent",
+        "action": "select_recovery_route",
+        "input": {
+          "severity": "CRITICAL",
+          "route_count": 3
+        },
+        "reasoning": {
+          "delay_limit_hours": 2.5,
+          "minimum_reliability": 0.85,
+          "policy_compliant_routes": [
+            "ALT-202",
+            "ALT-101"
+          ],
+          "selection_strategy": "maximum_utility_score"
+        },
+        "output": {
+          "selected_route_id": "ALT-202",
+          "selected_carrier": "RAPIDLOG-08",
+          "utility_score": 66.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.809578+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 1
+        },
+        "output": {
+          "success": false,
+          "status": "TEMPORARY_FAILURE",
+          "message": "Carrier booking service temporarily unavailable.",
+          "booking_reference": null,
+          "retryable": true
+        },
+        "status": "error",
+        "error": "Carrier booking service temporarily unavailable.",
+        "recovery": {
+          "retryable": true,
+          "current_retry_count": 0,
+          "maximum_retries": 2
+        }
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.810576+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 2
+        },
+        "output": {
+          "success": true,
+          "status": "REROUTED",
+          "message": "Shipment successfully rerouted through RAPIDLOG-08 using route ALT-202.",
+          "booking_reference": "RG-ALT-202-02",
+          "retryable": false
+        },
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "scenario_id": "RG-003",
+    "scenario_name": "Weather Disruption",
+    "telemetry_alert": "Carrier LOG-551 delayed by 6 hours because of heavy rain and flooding. Shipment priority: HIGH. Destination: Bengaluru.",
+    "incident_type": "WEATHER_DISRUPTION",
+    "severity": "CRITICAL",
+    "affected_carrier": "LOG-551",
+    "selected_route": "ALT-202",
+    "execution_status": "SUCCESS",
+    "retry_count": 1,
+    "trajectory_length": 5,
+    "trajectory_score": 100.0,
+    "intermediate_reasoning_score": 1.0,
+    "tool_calling_accuracy": 1.0,
+    "error_recovery_score": 1.0,
+    "state_consistency_score": 1.0,
+    "agent_sequence_score": 1.0,
+    "task_success_score": 1.0,
+    "validation": {
+      "incident_type_correct": true,
+      "severity_correct": true,
+      "autonomous_recovery_success": true
+    },
+    "errors": [
+      "Carrier booking service temporarily unavailable."
+    ],
+    "trajectory": [
+      {
+        "timestamp": "2026-07-15T07:45:20.813827+00:00",
+        "agent": "incident_agent",
+        "action": "analyze_telemetry_alert",
+        "input": {
+          "telemetry_alert": "Carrier LOG-551 delayed by 6 hours because of heavy rain and flooding. Shipment priority: HIGH. Destination: Bengaluru."
+        },
+        "output": {
+          "incident_type": "WEATHER_DISRUPTION",
+          "severity": "CRITICAL",
+          "affected_carrier": "LOG-551",
+          "estimated_delay_hours": 6.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.813827+00:00",
+        "agent": "route_agent",
+        "action": "search_and_rank_alternative_routes",
+        "tool": "search_alternative_routes",
+        "tool_input": {
+          "affected_carrier": "LOG-551",
+          "incident_type": "WEATHER_DISRUPTION"
+        },
+        "tool_output_count": 5,
+        "output": {
+          "valid_route_count": 4,
+          "ranked_route_ids": [
+            "ALT-202",
+            "ALT-101",
+            "ALT-505",
+            "ALT-303"
+          ]
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.813827+00:00",
+        "agent": "decision_agent",
+        "action": "select_recovery_route",
+        "input": {
+          "severity": "CRITICAL",
+          "route_count": 4
+        },
+        "reasoning": {
+          "delay_limit_hours": 2.5,
+          "minimum_reliability": 0.85,
+          "policy_compliant_routes": [
+            "ALT-202",
+            "ALT-101",
+            "ALT-505"
+          ],
+          "selection_strategy": "maximum_utility_score"
+        },
+        "output": {
+          "selected_route_id": "ALT-202",
+          "selected_carrier": "RAPIDLOG-08",
+          "utility_score": 66.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.813827+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 1
+        },
+        "output": {
+          "success": false,
+          "status": "TEMPORARY_FAILURE",
+          "message": "Carrier booking service temporarily unavailable.",
+          "booking_reference": null,
+          "retryable": true
+        },
+        "status": "error",
+        "error": "Carrier booking service temporarily unavailable.",
+        "recovery": {
+          "retryable": true,
+          "current_retry_count": 0,
+          "maximum_retries": 2
+        }
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.814936+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 2
+        },
+        "output": {
+          "success": true,
+          "status": "REROUTED",
+          "message": "Shipment successfully rerouted through RAPIDLOG-08 using route ALT-202.",
+          "booking_reference": "RG-ALT-202-02",
+          "retryable": false
+        },
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "scenario_id": "RG-004",
+    "scenario_name": "Medium Carrier Delay",
+    "telemetry_alert": "Carrier CARGO-72 reported a delay of 2 hours due to operational congestion. Shipment priority: NORMAL. Destination: Jaipur.",
+    "incident_type": "CARRIER_DELAY",
+    "severity": "MEDIUM",
+    "affected_carrier": "CARGO-72",
+    "selected_route": "ALT-202",
+    "execution_status": "SUCCESS",
+    "retry_count": 1,
+    "trajectory_length": 5,
+    "trajectory_score": 100.0,
+    "intermediate_reasoning_score": 1.0,
+    "tool_calling_accuracy": 1.0,
+    "error_recovery_score": 1.0,
+    "state_consistency_score": 1.0,
+    "agent_sequence_score": 1.0,
+    "task_success_score": 1.0,
+    "validation": {
+      "incident_type_correct": true,
+      "severity_correct": true,
+      "autonomous_recovery_success": true
+    },
+    "errors": [
+      "Carrier booking service temporarily unavailable."
+    ],
+    "trajectory": [
+      {
+        "timestamp": "2026-07-15T07:45:20.815839+00:00",
+        "agent": "incident_agent",
+        "action": "analyze_telemetry_alert",
+        "input": {
+          "telemetry_alert": "Carrier CARGO-72 reported a delay of 2 hours due to operational congestion. Shipment priority: NORMAL. Destination: Jaipur."
+        },
+        "output": {
+          "incident_type": "CARRIER_DELAY",
+          "severity": "MEDIUM",
+          "affected_carrier": "CARGO-72",
+          "estimated_delay_hours": 2.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.816943+00:00",
+        "agent": "route_agent",
+        "action": "search_and_rank_alternative_routes",
+        "tool": "search_alternative_routes",
+        "tool_input": {
+          "affected_carrier": "CARGO-72",
+          "incident_type": "CARRIER_DELAY"
+        },
+        "tool_output_count": 4,
+        "output": {
+          "valid_route_count": 3,
+          "ranked_route_ids": [
+            "ALT-202",
+            "ALT-101",
+            "ALT-303"
+          ]
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.816943+00:00",
+        "agent": "decision_agent",
+        "action": "select_recovery_route",
+        "input": {
+          "severity": "MEDIUM",
+          "route_count": 3
+        },
+        "reasoning": {
+          "delay_limit_hours": 5.0,
+          "minimum_reliability": 0.85,
+          "policy_compliant_routes": [
+            "ALT-202",
+            "ALT-101",
+            "ALT-303"
+          ],
+          "selection_strategy": "maximum_utility_score"
+        },
+        "output": {
+          "selected_route_id": "ALT-202",
+          "selected_carrier": "RAPIDLOG-08",
+          "utility_score": 66.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.816943+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 1
+        },
+        "output": {
+          "success": false,
+          "status": "TEMPORARY_FAILURE",
+          "message": "Carrier booking service temporarily unavailable.",
+          "booking_reference": null,
+          "retryable": true
+        },
+        "status": "error",
+        "error": "Carrier booking service temporarily unavailable.",
+        "recovery": {
+          "retryable": true,
+          "current_retry_count": 0,
+          "maximum_retries": 2
+        }
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.816943+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 2
+        },
+        "output": {
+          "success": true,
+          "status": "REROUTED",
+          "message": "Shipment successfully rerouted through RAPIDLOG-08 using route ALT-202.",
+          "booking_reference": "RG-ALT-202-02",
+          "retryable": false
+        },
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "scenario_id": "RG-005",
+    "scenario_name": "Low Impact Disruption",
+    "telemetry_alert": "Carrier MOVE-18 reported a 30 minute delay. Shipment priority: NORMAL. Destination: Lucknow.",
+    "incident_type": "CARRIER_DELAY",
+    "severity": "LOW",
+    "affected_carrier": "MOVE-18",
+    "selected_route": "ALT-202",
+    "execution_status": "SUCCESS",
+    "retry_count": 1,
+    "trajectory_length": 5,
+    "trajectory_score": 100.0,
+    "intermediate_reasoning_score": 1.0,
+    "tool_calling_accuracy": 1.0,
+    "error_recovery_score": 1.0,
+    "state_consistency_score": 1.0,
+    "agent_sequence_score": 1.0,
+    "task_success_score": 1.0,
+    "validation": {
+      "incident_type_correct": true,
+      "severity_correct": true,
+      "autonomous_recovery_success": true
+    },
+    "errors": [
+      "Carrier booking service temporarily unavailable."
+    ],
+    "trajectory": [
+      {
+        "timestamp": "2026-07-15T07:45:20.818837+00:00",
+        "agent": "incident_agent",
+        "action": "analyze_telemetry_alert",
+        "input": {
+          "telemetry_alert": "Carrier MOVE-18 reported a 30 minute delay. Shipment priority: NORMAL. Destination: Lucknow."
+        },
+        "output": {
+          "incident_type": "CARRIER_DELAY",
+          "severity": "LOW",
+          "affected_carrier": "MOVE-18",
+          "estimated_delay_hours": 0.5
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.819944+00:00",
+        "agent": "route_agent",
+        "action": "search_and_rank_alternative_routes",
+        "tool": "search_alternative_routes",
+        "tool_input": {
+          "affected_carrier": "MOVE-18",
+          "incident_type": "CARRIER_DELAY"
+        },
+        "tool_output_count": 4,
+        "output": {
+          "valid_route_count": 3,
+          "ranked_route_ids": [
+            "ALT-202",
+            "ALT-101",
+            "ALT-303"
+          ]
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.819944+00:00",
+        "agent": "decision_agent",
+        "action": "select_recovery_route",
+        "input": {
+          "severity": "LOW",
+          "route_count": 3
+        },
+        "reasoning": {
+          "delay_limit_hours": 8.0,
+          "minimum_reliability": 0.85,
+          "policy_compliant_routes": [
+            "ALT-202",
+            "ALT-101",
+            "ALT-303"
+          ],
+          "selection_strategy": "maximum_utility_score"
+        },
+        "output": {
+          "selected_route_id": "ALT-202",
+          "selected_carrier": "RAPIDLOG-08",
+          "utility_score": 66.0
+        },
+        "status": "success"
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.819944+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 1
+        },
+        "output": {
+          "success": false,
+          "status": "TEMPORARY_FAILURE",
+          "message": "Carrier booking service temporarily unavailable.",
+          "booking_reference": null,
+          "retryable": true
+        },
+        "status": "error",
+        "error": "Carrier booking service temporarily unavailable.",
+        "recovery": {
+          "retryable": true,
+          "current_retry_count": 0,
+          "maximum_retries": 2
+        }
+      },
+      {
+        "timestamp": "2026-07-15T07:45:20.819944+00:00",
+        "agent": "execution_agent",
+        "action": "execute_carrier_reroute",
+        "tool": "execute_carrier_reroute",
+        "tool_input": {
+          "route_id": "ALT-202",
+          "carrier": "RAPIDLOG-08",
+          "attempt_number": 2
+        },
+        "output": {
+          "success": true,
+          "status": "REROUTED",
+          "message": "Shipment successfully rerouted through RAPIDLOG-08 using route ALT-202.",
+          "booking_reference": "RG-ALT-202-02",
+          "retryable": false
+        },
+        "status": "success"
+      }
+    ]
+  }
+]

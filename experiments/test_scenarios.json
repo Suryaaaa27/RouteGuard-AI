@@ -1,0 +1,44 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "RG-001",
+      "name": "Critical Highway Closure",
+      "telemetry_alert": "Carrier TRK-204 delayed by 8 hours due to highway closure. Shipment priority: HIGH. Destination: Delhi.",
+      "expected_incident_type": "ROAD_CLOSURE",
+      "expected_severity": "CRITICAL",
+      "expected_recovery": true
+    },
+    {
+      "scenario_id": "RG-002",
+      "name": "Vehicle Breakdown",
+      "telemetry_alert": "Truck VEH-119 has a vehicle failure and is delayed by 5 hours. High priority shipment. Destination: Mumbai.",
+      "expected_incident_type": "VEHICLE_FAILURE",
+      "expected_severity": "CRITICAL",
+      "expected_recovery": true
+    },
+    {
+      "scenario_id": "RG-003",
+      "name": "Weather Disruption",
+      "telemetry_alert": "Carrier LOG-551 delayed by 6 hours because of heavy rain and flooding. Shipment priority: HIGH. Destination: Bengaluru.",
+      "expected_incident_type": "WEATHER_DISRUPTION",
+      "expected_severity": "CRITICAL",
+      "expected_recovery": true
+    },
+    {
+      "scenario_id": "RG-004",
+      "name": "Medium Carrier Delay",
+      "telemetry_alert": "Carrier CARGO-72 reported a delay of 2 hours due to operational congestion. Shipment priority: NORMAL. Destination: Jaipur.",
+      "expected_incident_type": "CARRIER_DELAY",
+      "expected_severity": "MEDIUM",
+      "expected_recovery": true
+    },
+    {
+      "scenario_id": "RG-005",
+      "name": "Low Impact Disruption",
+      "telemetry_alert": "Carrier MOVE-18 reported a 30 minute delay. Shipment priority: NORMAL. Destination: Lucknow.",
+      "expected_incident_type": "CARRIER_DELAY",
+      "expected_severity": "LOW",
+      "expected_recovery": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+scenario_id,scenario_name,incident_type,severity,selected_route,execution_status,retry_count,trajectory_length,trajectory_score,reasoning_score,tool_accuracy,recovery_score,state_consistency,task_success
+RG-001,Critical Highway Closure,ROAD_CLOSURE,CRITICAL,ALT-202,SUCCESS,1,5,100.0,1.0,1.0,1.0,1.0,1.0
+RG-002,Vehicle Breakdown,VEHICLE_FAILURE,CRITICAL,ALT-202,SUCCESS,1,5,100.0,1.0,1.0,1.0,1.0,1.0
+RG-003,Weather Disruption,WEATHER_DISRUPTION,CRITICAL,ALT-202,SUCCESS,1,5,100.0,1.0,1.0,1.0,1.0,1.0
+RG-004,Medium Carrier Delay,CARRIER_DELAY,MEDIUM,ALT-202,SUCCESS,1,5,100.0,1.0,1.0,1.0,1.0,1.0
+RG-005,Low Impact Disruption,CARRIER_DELAY,LOW,ALT-202,SUCCESS,1,5,100.0,1.0,1.0,1.0,1.0,1.0
